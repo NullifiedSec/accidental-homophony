@@ -86,6 +86,17 @@ Primary complete-coverage cohort (rank-and-length standardized hit rates):
 
 The full-rank primary cohort retains 2,417 of 2,739 Bengali words and 27,301 of 27,313 English words; unsupported breathy stops disproportionately affect Bengali. The target retains 19,077 of 19,083 spellings. Zero distance means identical feature vectors, not identical speech. No perceptual threshold is implied. See METHODOLOGY.md for the cost definition, coverage limitations and bounded search.
 
+## Experiment 006: randomized pronunciation baselines
+
+Run `python3 randomized_experiment.py --offline` for the full-rank study, and add `--max-rank 2000` for the common-word sensitivity run. Omit `--offline` to fetch the pinned dictionaries on a fresh setup. The default 499 trials per model use a fixed seed. Reports include each trial's standardized rates, gap, null summaries and group mobility. Nondefault seeds and trial counts get distinct output filenames.
+
+| Model | Top 2k observed gap | Top 2k null mean | Upper-tail p | Top 50k observed gap | Top 50k null mean | Upper-tail p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Positional | 3.526 pp | 2.411 pp | 0.012 | 1.570 pp | 1.023 pp | 0.002 |
+| Vowel-shape preserving | 3.526 pp | 3.279 pp | 0.254 | 1.570 pp | 1.462 pp | 0.256 |
+
+The stricter null model preserves the per-token vowel-count shape, in addition to positional token frequencies and rank-and-length strata. Its null mean approaches the observed gap; the observed gap is not unusually large under that model. This is exploratory, conditional inference, not evidence of equal population rates or a causal decomposition. The experiment uses one deterministic source pronunciation per word, so its observed rates are not directly interchangeable with the earlier any-variant rates. See METHODOLOGY.md.
+
 ## Contribute your language
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for dataset requirements, a Spanish worked example, and how to submit reproducible aggregate results. The language runner reuses the same comparison engine and validates input hashes.
