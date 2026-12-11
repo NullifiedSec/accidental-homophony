@@ -30,9 +30,10 @@ def stratum(row, design):
     raise ValueError(design)
 
 
-def compare(rows_by_language, index, mode, design):
-    groups = defaultdict(lambda: {lang: [0, 0] for lang in LANGUAGES})
-    for lang in LANGUAGES:
+def compare(rows_by_language, index, mode, design, languages=LANGUAGES):
+    candidate, reference = languages
+    groups = defaultdict(lambda: {lang: [0, 0] for lang in languages})
+    for lang in languages:
         for row in rows_by_language[lang]:
             _, _, variants = row
             hit = any(normalize(p, mode) in index for p in variants)
@@ -41,23 +42,23 @@ def compare(rows_by_language, index, mode, design):
             counts[1] += hit
 
     total_weight = 0
-    supported = {lang: [0, 0] for lang in LANGUAGES}
-    weighted_hits = {lang: 0.0 for lang in LANGUAGES}
+    supported = {lang: [0, 0] for lang in languages}
+    weighted_hits = {lang: 0.0 for lang in languages}
     strata = []
     for key, counts in sorted(groups.items()):
-        weight = min(counts[lang][0] for lang in LANGUAGES)
-        strata.append([list(key), *counts["bn"], *counts["en"], weight])
+        weight = min(counts[lang][0] for lang in languages)
+        strata.append([list(key), *counts[candidate], *counts[reference], weight])
         if not weight:
             continue
         total_weight += weight
-        for lang in LANGUAGES:
+        for lang in languages:
             n, hits = counts[lang]
             supported[lang][0] += n
             supported[lang][1] += hits
             weighted_hits[lang] += weight * hits / n
 
     metrics = {}
-    for lang in LANGUAGES:
+    for lang in languages:
         n = len(rows_by_language[lang])
         raw_hits = sum(counts[lang][1] for counts in groups.values())
         supported_n, supported_hits = supported[lang]
@@ -70,16 +71,16 @@ def compare(rows_by_language, index, mode, design):
             "support_fraction": supported_n / n if n else None,
             "standardized_rate": weighted_hits[lang] / total_weight if total_weight else None,
         }
-    bn = metrics["bn"]["standardized_rate"]
-    en = metrics["en"]["standardized_rate"]
+    candidate_rate = metrics[candidate]["standardized_rate"]
+    reference_rate = metrics[reference]["standardized_rate"]
     return {
         "shared_strata": sum(row[-1] > 0 for row in strata),
         "total_strata": len(strata),
         "total_overlap_weight": total_weight,
         "languages": metrics,
-        "rate_difference": bn - en if total_weight else None,
-        "rate_ratio": bn / en if total_weight and en else None,
-        "stratum_columns": ["key", "bn_n", "bn_hits", "en_n", "en_hits", "weight"],
+        "rate_difference": candidate_rate - reference_rate if total_weight else None,
+        "rate_ratio": candidate_rate / reference_rate if total_weight and reference_rate else None,
+        "stratum_columns": ["key", f"{candidate}_n", f"{candidate}_hits", f"{reference}_n", f"{reference}_hits", "weight"],
         "strata": strata,
     }
 

@@ -43,6 +43,10 @@ Default rank-and-length standardized results (all 50,000 raw frequency ranks; 19
 
 These are descriptive overlap-standardized rates, not population probabilities. The direction and magnitude depend on the IPA normalization. See the JSON for all controls, support counts and stratum-level aggregates.
 
+## Contribute your language
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for dataset requirements, a Spanish worked example, and how to submit reproducible aggregate results. The language runner reuses the same comparison engine and validates input hashes.
+
 ## Sources
 
 - [WikiPron](https://github.com/CUNY-CL/wikipron) — multilingual pronunciation dictionaries derived from Wiktionary; Lee et al., 2020.
