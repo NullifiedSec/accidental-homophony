@@ -1,0 +1,39 @@
+# Accidental Homophony
+
+A reproducible exploratory comparison of Bengali (Dhaka), American English and Japanese pronunciation dictionaries.
+
+**Research question:** Does a Bengali word have a higher observed chance of sharing an IPA-derived pronunciation key with a Japanese dictionary entry than an English word?
+
+This is a pilot, not a claim about all speakers, independent native vocabulary, or language ancestry.
+
+## Reproduce
+
+Python 3.10+; standard library only. Network access is required for the first download.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 experiment.py
+```
+
+The script downloads revision-pinned upstream data into .cache, verifies SHA-256 hashes against sources.json and writes results/pilot.json plus local match CSVs. Use --offline after caching. The committed results are aggregate only; source dictionaries are not redistributed. Do not commit raw caches or match exports without reviewing upstream licensing.
+
+## Pilot design
+
+- Join WikiPron dictionary entries with 2018 FrequencyWords rankings after NFC and casefolding.
+- Take the first 2,000 covered word types per source language; also report coverage within the same top 2,000 raw frequency ranks.
+- Japanese target: combined kanji and hiragana dictionaries. Excluding katakana reduces but does not eliminate loanwords and nonlexical entries.
+- A word is a hit when any listed pronunciation key exists in the Japanese target.
+- Report three deterministic normalization schemes; see METHODOLOGY.md.
+- No etymological filtering, speaker sampling, inferential significance claim or proof of independent origins.
+
+See results/pilot.json for measured counts and METHODOLOGY.md for caveats.
+
+## Sources
+
+- [WikiPron](https://github.com/CUNY-CL/wikipron) — multilingual pronunciation dictionaries derived from Wiktionary; Lee et al., 2020.
+- [FrequencyWords](https://github.com/hermitdave/FrequencyWords) — corpus-derived frequency lists, 2018.
+- Exact file URLs and content hashes are in sources.json. Upstream data retains its respective licensing; no new license is asserted over it.
+
+## Next research steps
+
+Audit dictionary noise and etymology; align comparable phonemic transcriptions; match frequency and length strata; validate near-homophones with speakers; quantify uncertainty and sensitivity across dialects, target dictionaries, and normalization choices. Keep exploratory and confirmatory analyses separate.
