@@ -30,13 +30,14 @@ def stratum(row, design):
     raise ValueError(design)
 
 
-def compare(rows_by_language, index, mode, design, languages=LANGUAGES):
+def compare(rows_by_language, index, mode, design, languages=LANGUAGES, hit_test=None):
     candidate, reference = languages
     groups = defaultdict(lambda: {lang: [0, 0] for lang in languages})
     for lang in languages:
         for row in rows_by_language[lang]:
             _, _, variants = row
-            hit = any(normalize(p, mode) in index for p in variants)
+            hit = (hit_test(lang, row) if hit_test is not None else
+                   any(normalize(p, mode) in index for p in variants))
             counts = groups[stratum(row, design)][lang]
             counts[0] += 1
             counts[1] += hit

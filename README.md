@@ -70,6 +70,22 @@ Run `python3 lexical_audit.py` to query Wiktionary categories for canonical matc
 
 The denominator stays fixed (2,739 Bengali and 27,313 English words). The audit is spelling-level, does not establish native origin, and the ratio is unstable with only four surviving English hits. Live metadata is mutable: the cached snapshot is not redistributed and the report records its retrieval time and hash. Fresh downloads need not reproduce the historical report. See METHODOLOGY.md.
 
+## Experiment 005: phonetic feature distance
+
+Run `python3 feature_experiment.py` for the top 2,000 raw frequency ranks and `python3 feature_experiment.py --max-rank 50000` for the full-rank sensitivity comparison. Use `--offline` after caching. Both write separate aggregate reports under `results/`. A revision-pinned, SHA-256-verified PanPhon feature table is downloaded on first use; no additional Python packages are needed.
+
+Primary complete-coverage cohort (rank-and-length standardized hit rates):
+
+| Maximum feature edit distance | Bengali, top 2k | English, top 2k | Bengali, top 50k | English, top 50k |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 4.00% | 0.67% | 1.54% | 0.38% |
+| 0.125 | 17.77% | 9.01% | 12.56% | 5.86% |
+| 0.25 | 45.37% | 24.39% | 30.76% | 18.64% |
+| 0.5 | 84.20% | 68.26% | 69.64% | 54.86% |
+| 1 | 98.65% | 97.19% | 94.60% | 90.74% |
+
+The full-rank primary cohort retains 2,417 of 2,739 Bengali words and 27,301 of 27,313 English words; unsupported breathy stops disproportionately affect Bengali. The target retains 19,077 of 19,083 spellings. Zero distance means identical feature vectors, not identical speech. No perceptual threshold is implied. See METHODOLOGY.md for the cost definition, coverage limitations and bounded search.
+
 ## Contribute your language
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for dataset requirements, a Spanish worked example, and how to submit reproducible aggregate results. The language runner reuses the same comparison engine and validates input hashes.
