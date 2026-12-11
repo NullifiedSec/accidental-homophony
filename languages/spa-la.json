@@ -1,0 +1,19 @@
+{
+  "id": "spa-la",
+  "name": "Spanish",
+  "dialect": "Latin American (WikiPron la)",
+  "transcription": "broad",
+  "notes": "Spanish corpus frequencies are not specific to the pronunciation dialect. No native-vocabulary or proper-name filtering.",
+  "pronunciations": {
+    "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/spa_latn_la_broad.tsv",
+    "revision": "d282e848a211ea31cfd730f0ced8bc8cdab9e83d",
+    "sha256": "6e962eb2f51f9780a3648bd3fdebbd261c6d999d4902832abeeef14c71a033d9",
+    "license": "Wiktionary data terms: https://en.wiktionary.org/wiki/Wiktionary:Copyrights"
+  },
+  "frequencies": {
+    "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/es/es_50k.txt",
+    "revision": "525f9b560de45753a5ea01069454e72e9aa541c6",
+    "sha256": "dcff3ad4316192f4dc4ff7d26e637c6ff314ef1ca0f3f720c5649018a71056c0",
+    "license": "CC-BY-SA-4.0 (content; upstream README)"
+  }
+}
