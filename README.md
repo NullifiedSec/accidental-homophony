@@ -97,6 +97,19 @@ Run `python3 randomized_experiment.py --offline` for the full-rank study, and ad
 
 The stricter null model preserves the per-token vowel-count shape, in addition to positional token frequencies and rank-and-length strata. Its null mean approaches the observed gap; the observed gap is not unusually large under that model. This is exploratory, conditional inference, not evidence of equal population rates or a causal decomposition. The experiment uses one deterministic source pronunciation per word, so its observed rates are not directly interchangeable with the earlier any-variant rates. See METHODOLOGY.md.
 
+## Experiment 007: multilingual comparison matrix
+
+Run `python3 matrix_experiment.py` (or `--offline` after caching). The report `results/multilingual-matrix.json` contains 1,332 directional rates across three normalization modes and four designs. All languages share the same source-stratum weights and target sample budget within each design. Expected target overlap is calculated analytically using hypergeometric absence probabilities, rather than random draws.
+
+| Design | Languages | Shared strata | Target sample per language |
+| --- | ---: | ---: | ---: |
+| Dictionary | 12 | 15 | 976 |
+| Frequency-controlled | 10 | 44 | 374 |
+| Dictionary, tone letters removed | 12 | 26 | 1,437 |
+| Frequency-controlled, tone letters removed | 10 | 64 | 372 |
+
+In the canonical dictionary design Spanish → Portuguese (0.46781%) and Spanish → Italian (0.38282%) are among the strongest directional overlaps. Against Japanese, Italian (0.02908%), Spanish (0.02457%), Portuguese (0.02205%) and Korean (0.01781%) exceed Bengali (0.01604%), while English is 0.000126%. Vietnamese has zero matches before tone-letter removal, but nonzero matches after it; this diagnostic exposes transcription sensitivity. Hindi and Japanese lack the pinned frequency files and are omitted from frequency-controlled designs. These are conditional dictionary overlap rates, not demonstrated accidental homophones or linguistic relatedness. See METHODOLOGY.md.
+
 ## Contribute your language
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for dataset requirements, a Spanish worked example, and how to submit reproducible aggregate results. The language runner reuses the same comparison engine and validates input hashes.

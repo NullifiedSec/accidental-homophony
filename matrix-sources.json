@@ -1,0 +1,156 @@
+{
+  "bn": {
+    "label": "Bengali (Dhaka)",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/ben_beng_dhaka_broad_filtered.tsv",
+        "sha256": "755fcf8f91c5bec92f22696bb11a3c6a5afa54383f69c1b3b877653d78f60c53"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/bn/bn_50k.txt",
+      "sha256": "2fd6c08f29335f26af983c26821537e5ed5e42dfdf43275a0c646a15d18d636e"
+    }
+  },
+  "de": {
+    "label": "German",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/deu_latn_broad_filtered.tsv",
+        "sha256": "2639f44d6bfc1c28572626f6b4c3be38453e6764d217d1c5a2b9fac3648a4d34"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_50k.txt",
+      "sha256": "d9e50546fd7e8b6fe6542a2b33c51d1331092b2a3916ec09f80d97856068705b"
+    }
+  },
+  "en": {
+    "label": "English (US)",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_us_broad_filtered.tsv",
+        "sha256": "b37fdf124df5cc77b56264fabc05e5dab70d1ad33edd696d1a377f361f4f0a95"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_50k.txt",
+      "sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458"
+    }
+  },
+  "es": {
+    "label": "Spanish (Latin America)",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/spa_latn_la_broad_filtered.tsv",
+        "sha256": "d6d5b101b97c37401c901afa6ec5a3415f0c7d59f5d09ed9eeed6b319e897200"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/es/es_50k.txt",
+      "sha256": "dcff3ad4316192f4dc4ff7d26e637c6ff314ef1ca0f3f720c5649018a71056c0"
+    }
+  },
+  "fr": {
+    "label": "French",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/fra_latn_broad_filtered.tsv",
+        "sha256": "6f0fe8d7a50f4eb494eb478e5673cb72542484dccd048f46f3b12f75f4d51628"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/fr/fr_50k.txt",
+      "sha256": "f81f7c570b6433764da99aa30f4dfb08d81c5926301377b709af23a13b1f9596"
+    }
+  },
+  "hi": {
+    "label": "Hindi",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/hin_deva_broad_filtered.tsv",
+        "sha256": "783e4f1137dd425fe138b755dbe1b6401cc0e1260d665719ad97eb5eb362ae9b"
+      }
+    ],
+    "frequencies": null
+  },
+  "it": {
+    "label": "Italian",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/ita_latn_broad_filtered.tsv",
+        "sha256": "231c78d1fb89f1f03ad7420b69003023b84863d877ce82ee72d2590fa470b78a"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/it/it_50k.txt",
+      "sha256": "bb96cdcb56d28342c1e909db6b2525448b7767136b7e86a2ccc649a1be66fc19"
+    }
+  },
+  "ja": {
+    "label": "Japanese (kanji and hiragana)",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/jpn_hani_narrow_filtered.tsv",
+        "sha256": "49391da92fa83e9da7f49ff7d6e29a272b0646e405993fd5066e57b316884ee5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/jpn_hira_narrow_filtered.tsv",
+        "sha256": "05a2ca00e421ce694f710e09d7514be88984372c39dc1d896d65c4132a2b30cc"
+      }
+    ],
+    "frequencies": null
+  },
+  "ko": {
+    "label": "Korean",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/kor_hang_narrow_filtered.tsv",
+        "sha256": "04c7509778d75de9a9a0471b6542c0a03676ccc8367a7e17e8cd3fb4395790cb"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ko/ko_50k.txt",
+      "sha256": "8d00401b6728c8d6feeaa5455583c1a33408dd020aae4aa55609b25004d1d99d"
+    }
+  },
+  "pt": {
+    "label": "Portuguese (Brazil)",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/por_latn_bz_broad_filtered.tsv",
+        "sha256": "10a1cda20bac77a5ed25562b440462993d133424de69e40ce1c5a0db8fe0addd"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_50k.txt",
+      "sha256": "f97704382f97273ff59488b1885e7ac90d20f81fd92e5fbad3e3ce43633f495c"
+    }
+  },
+  "tr": {
+    "label": "Turkish",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/tur_latn_narrow_filtered.tsv",
+        "sha256": "7bcd7c5b1f809fc50ea23251df9e24504901529e66feb5764093cd764d4024fa"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/tr/tr_50k.txt",
+      "sha256": "480192844e7fdfe9591bbf0b9cfbb96ed5751cfbba7024fd45d8cb7508e07d5c"
+    }
+  },
+  "vi": {
+    "label": "Vietnamese (Hanoi)",
+    "pronunciations": [
+      {
+        "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/vie_latn_hanoi_narrow_filtered.tsv",
+        "sha256": "b18f909c538ce7620fe61491944f8564d6318dfd07608ee2b269c170ad4ad4f9"
+      }
+    ],
+    "frequencies": {
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/vi/vi_50k.txt",
+      "sha256": "3f5b112e4324136c2ba82d3151038607e3dd1dfa0911c226929d7544cc11adf3"
+    }
+  }
+}
