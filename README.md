@@ -13,6 +13,7 @@ Python 3.10+; standard library only. Network access is required for the first do
 ```sh
 python3 -m unittest discover -s tests -v
 python3 experiment.py
+python3 matched_experiment.py
 ```
 
 The script downloads revision-pinned upstream data into .cache, verifies SHA-256 hashes against sources.json and writes results/pilot.json plus local match CSVs. Use --offline after caching. The committed results are aggregate only; source dictionaries are not redistributed. Do not commit raw caches or match exports without reviewing upstream licensing.
@@ -28,6 +29,20 @@ The script downloads revision-pinned upstream data into .cache, verifies SHA-256
 
 See results/pilot.json for measured counts and METHODOLOGY.md for caveats.
 
+## Experiment 002: matched comparison
+
+Run `python3 matched_experiment.py --offline` after the source cache exists. It writes `results/matched.json` with overlap-standardized comparisons across frequency-rank, IPA-length and pronunciation-variant strata. The protocol and interpretation limits are in METHODOLOGY.md.
+
+Default rank-and-length standardized results (all 50,000 raw frequency ranks; 191 shared strata):
+
+| IPA matching | Bengali | English | Rate ratio |
+| --- | ---: | ---: | ---: |
+| Literal | 0.0294% | 0.0452% | 0.65 |
+| Canonical | 1.643% | 0.0692% | 23.75 |
+| Relaxed | 2.916% | 1.211% | 2.41 |
+
+These are descriptive overlap-standardized rates, not population probabilities. The direction and magnitude depend on the IPA normalization. See the JSON for all controls, support counts and stratum-level aggregates.
+
 ## Sources
 
 - [WikiPron](https://github.com/CUNY-CL/wikipron) — multilingual pronunciation dictionaries derived from Wiktionary; Lee et al., 2020.
@@ -36,4 +51,4 @@ See results/pilot.json for measured counts and METHODOLOGY.md for caveats.
 
 ## Next research steps
 
-Audit dictionary noise and etymology; align comparable phonemic transcriptions; match frequency and length strata; validate near-homophones with speakers; quantify uncertainty and sensitivity across dialects, target dictionaries, and normalization choices. Keep exploratory and confirmatory analyses separate.
+Audit dictionary noise and etymology; align comparable phonemic transcriptions; improve frequency and length comparability; validate near-homophones with speakers; quantify uncertainty and sensitivity across dialects, target dictionaries, and normalization choices. Keep exploratory and confirmatory analyses separate.
