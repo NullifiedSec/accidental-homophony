@@ -1,0 +1,18 @@
+{
+  "bn": {
+    "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/ben_beng_dhaka_broad_filtered.tsv",
+    "sha256": "755fcf8f91c5bec92f22696bb11a3c6a5afa54383f69c1b3b877653d78f60c53"
+  },
+  "en": {
+    "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_us_broad_filtered.tsv",
+    "sha256": "b37fdf124df5cc77b56264fabc05e5dab70d1ad33edd696d1a377f361f4f0a95"
+  },
+  "ja": {
+    "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/jpn_hani_narrow_filtered.tsv",
+    "sha256": "49391da92fa83e9da7f49ff7d6e29a272b0646e405993fd5066e57b316884ee5"
+  },
+  "jh": {
+    "url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/jpn_hira_narrow_filtered.tsv",
+    "sha256": "05a2ca00e421ce694f710e09d7514be88984372c39dc1d896d65c4132a2b30cc"
+  }
+}

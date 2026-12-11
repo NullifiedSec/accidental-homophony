@@ -14,6 +14,7 @@ Python 3.10+; standard library only. Network access is required for the first do
 python3 -m unittest discover -s tests -v
 python3 experiment.py
 python3 matched_experiment.py
+python3 audit_experiment.py
 ```
 
 The script downloads revision-pinned upstream data into .cache, verifies SHA-256 hashes against sources.json and writes results/pilot.json plus local match CSVs. Use --offline after caching. The committed results are aggregate only; source dictionaries are not redistributed. Do not commit raw caches or match exports without reviewing upstream licensing.
@@ -42,6 +43,20 @@ Default rank-and-length standardized results (all 50,000 raw frequency ranks; 19
 | Relaxed | 2.916% | 1.211% | 2.41 |
 
 These are descriptive overlap-standardized rates, not population probabilities. The direction and magnitude depend on the IPA normalization. See the JSON for all controls, support counts and stratum-level aggregates.
+
+## Experiment 003: dictionary-filtering sensitivity
+
+Run `python3 audit_experiment.py` (or `--offline` after the filtered files are cached). It writes aggregate results to `results/filtered-audit.json`. The upstream filtered files are revision-pinned and hash-verified. All rates use the rank-and-length design.
+
+| Scenario | Literal ratio | Canonical ratio | Relaxed ratio |
+| --- | ---: | ---: | ---: |
+| Unfiltered | 0.65 | 23.75 | 2.41 |
+| Source filtered | 0.66 | 19.24 | 2.02 |
+| Target filtered | 0.65 | 23.75 | 2.87 |
+| Both filtered | 0.66 | 19.24 | 2.43 |
+| Both filtered, minimum two IPA tokens | Undefined | 96.46 | 2.74 |
+
+The target filter reduces Japanese word entries from 35,998 to 19,083. In the last scenario, neither source has literal matches, and English has only two canonical hits; the extreme ratio is unstable. This is not native-vocabulary filtering. See METHODOLOGY.md for the protocol and limits.
 
 ## Contribute your language
 
