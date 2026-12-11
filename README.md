@@ -58,6 +58,18 @@ Run `python3 audit_experiment.py` (or `--offline` after the filtered files are c
 
 The target filter reduces Japanese word entries from 35,998 to 19,083. In the last scenario, neither source has literal matches, and English has only two canonical hits; the extreme ratio is unstable. This is not native-vocabulary filtering. See METHODOLOGY.md for the protocol and limits.
 
+## Experiment 004: lexical metadata sensitivity
+
+Run `python3 lexical_audit.py` to query Wiktionary categories for canonical match candidates from Experiment 003; use `--offline` to replay the cached metadata. The aggregate report is `results/lexical-audit.json`.
+
+| Candidate policy | Bengali hits | English hits | Standardized ratio |
+| --- | ---: | ---: | ---: |
+| All candidates | 48 | 15 | 19.24 |
+| Exclude flagged source/target spellings | 32 | 4 | 63.70 |
+| Also require language-specific category metadata | 32 | 4 | 63.70 |
+
+The denominator stays fixed (2,739 Bengali and 27,313 English words). The audit is spelling-level, does not establish native origin, and the ratio is unstable with only four surviving English hits. Live metadata is mutable: the cached snapshot is not redistributed and the report records its retrieval time and hash. Fresh downloads need not reproduce the historical report. See METHODOLOGY.md.
+
 ## Contribute your language
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for dataset requirements, a Spanish worked example, and how to submit reproducible aggregate results. The language runner reuses the same comparison engine and validates input hashes.
