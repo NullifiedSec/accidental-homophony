@@ -6,6 +6,26 @@ A reproducible exploratory comparison of Bengali (Dhaka), American English and J
 
 This is a pilot, not a claim about all speakers, independent native vocabulary, or language ancestry.
 
+## Interactive research explorer
+
+The static explorer at [index.html](index.html) reads the committed aggregate reports directly. It provides the directional heatmap, all four matrix designs, three normalization modes, cell details and interactive summaries of Experiments 001–006. No frontend packages, analytics, backend or build step are required.
+
+Preview from the repository root using a loopback-only server:
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8765/ in a browser. Do not expose this development server publicly: a local checkout can contain ignored caches and Git metadata. For static hosting, publish only the tracked website and aggregate JSON files; never publish local caches or match CSVs. The repository root is compatible with GitHub Pages, but Pages is not enabled by this change.
+
+Optional browser smoke test (Node.js 22.4+ and a locally installed Chromium-compatible browser):
+
+```sh
+node tests/explorer_smoke.mjs /path/to/chromium
+```
+
+It starts a temporary loopback server, exercises all matrix designs and normalization modes, selects a pair, changes experiment controls, checks desktop/mobile overflow and captures QA screenshots in a temporary directory. It does not deploy or modify research data.
+
 ## Reproduce
 
 Python 3.10+; standard library only. Network access is required for the first download.

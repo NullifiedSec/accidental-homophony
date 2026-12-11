@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore reproducible cross-linguistic pronunciation overlap experiments.">
+  <meta name="color-scheme" content="light dark">
+  <title>Accidental Homophony — Research explorer</title>
+  <link rel="stylesheet" href="explorer/style.css">
+  <script type="module" src="explorer/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">AH<span> / research</span></a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/NullifiedSec/accidental-homophony">Repository</a>
+      <a href="https://github.com/NullifiedSec/accidental-homophony/blob/main/METHODOLOGY.md">Methodology</a>
+      <a href="https://github.com/NullifiedSec/accidental-homophony/blob/main/CONTRIBUTING.md">Contribute</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">An exploratory computational linguistics project</p>
+      <h1>Accidental<br>homophony<span>.</span></h1>
+      <p class="lede">How often do words from different languages share pronunciation keys? Explore the evidence, change the assumptions, and see what survives.</p>
+      <p class="notice"><strong>Read the caveats.</strong> Dictionary overlap is not proof of independent origins, acoustic equivalence, linguistic ancestry, or population-wide probabilities.</p>
+    </section>
+    <section aria-labelledby="matrix-heading">
+      <div class="section-heading"><div><p class="eyebrow">Experiment 007</p><h2 id="matrix-heading">Language atlas</h2></div><a href="results/multilingual-matrix.json">Raw JSON ↗</a></div>
+      <div class="panel">
+        <div class="controls">
+          <label>Comparison design<select id="design"><option value="dictionary">Dictionary · length controlled</option><option value="frequency">Frequency + length controlled</option><option value="dictionary_segmental">Dictionary · tone letters removed</option><option value="frequency_segmental">Frequency · tone letters removed</option></select></label>
+          <label>IPA normalization<select id="mode"><option value="literal">Literal</option><option value="canonical" selected>Canonical</option><option value="relaxed">Relaxed</option></select></label>
+          <label>Color scale<select id="scale"><option value="sqrt">Square root</option><option value="linear">Linear</option></select></label>
+        </div>
+        <div id="matrix-status" role="status">Loading matrix…</div>
+        <p class="muted">Rows are source languages; columns are targets. Select a cell for its more precise rate and reverse direction. On small screens, scroll the matrix horizontally.</p>
+        <div id="matrix" class="table-scroll" tabindex="0" aria-label="Directional pronunciation overlap matrix"></div>
+        <div class="legend" aria-hidden="true"><span>0%</span><div></div><span id="legend-max">Maximum</span></div>
+        <div id="pair" class="pair" aria-live="polite"></div>
+        <p id="design-note" class="notice"></p>
+      </div>
+    </section>
+    <section aria-labelledby="history-heading">
+      <div class="section-heading"><div><p class="eyebrow">Experiments 001–006</p><h2 id="history-heading">Follow the evidence</h2></div></div>
+      <p class="muted">Each experiment has a different question and denominator. Rates below are not interchangeable.</p>
+      <div id="experiments" class="experiment-grid" aria-busy="true"><p role="status">Loading experiment reports…</p></div>
+    </section>
+    <section class="closing"><h2>Add your language.</h2><p>Bring a pronunciation dictionary, word frequencies and documented provenance. Negative results are welcome.</p><a href="https://github.com/NullifiedSec/accidental-homophony/blob/main/CONTRIBUTING.md">Read the contribution guide ↗</a></section>
+  </main>
+  <footer>Accidental Homophony · Exploratory research · No trackers or third-party frontend dependencies.</footer>
+  <noscript><p class="notice">JavaScript is required for interactive views. <a href="https://github.com/NullifiedSec/accidental-homophony">All aggregate reports and methodology are available in the repository.</a></p></noscript>
+</body>
+</html>
