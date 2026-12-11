@@ -1,0 +1,88 @@
+{
+  "mode": "canonical",
+  "design": "rank_length",
+  "denominator": "all frequency-covered filtered source words",
+  "metadata_counts": {
+    "bn": {
+      "spellings": 48,
+      "with_language_metadata": 48,
+      "flag_counts": {
+        "borrowing": 7,
+        "inherited": 30,
+        "nonlexical_proxy": 6,
+        "proper_name": 2
+      }
+    },
+    "en": {
+      "spellings": 15,
+      "with_language_metadata": 14,
+      "flag_counts": {
+        "borrowing": 2,
+        "inherited": 6,
+        "nonlexical_proxy": 7
+      }
+    },
+    "ja": {
+      "spellings": 174,
+      "with_language_metadata": 174,
+      "flag_counts": {
+        "borrowing": 10,
+        "inherited": 45,
+        "nonlexical_proxy": 1,
+        "proper_name": 41
+      }
+    }
+  },
+  "policies": {
+    "all": {
+      "languages": {
+        "bn": {
+          "n": 2739,
+          "hits": 48,
+          "standardized_rate": 0.016506646971935008
+        },
+        "en": {
+          "n": 27313,
+          "hits": 15,
+          "standardized_rate": 0.0008577770717951573
+        }
+      },
+      "rate_ratio": 19.243516194003494
+    },
+    "exclude_flagged": {
+      "languages": {
+        "bn": {
+          "n": 2739,
+          "hits": 32,
+          "standardized_rate": 0.011336779911373707
+        },
+        "en": {
+          "n": 27313,
+          "hits": 4,
+          "standardized_rate": 0.0001779731238966747
+        }
+      },
+      "rate_ratio": 63.699392712550605
+    },
+    "require_language_metadata": {
+      "languages": {
+        "bn": {
+          "n": 2739,
+          "hits": 32,
+          "standardized_rate": 0.011336779911373707
+        },
+        "en": {
+          "n": 27313,
+          "hits": 4,
+          "standardized_rate": 0.0001779731238966747
+        }
+      },
+      "rate_ratio": 63.699392712550605
+    }
+  },
+  "snapshot": {
+    "api": "https://en.wiktionary.org/w/api.php",
+    "retrieved_at": "2026-12-11T16:40:52.859850+00:00",
+    "sha256": "453c4922b7b2c38e9e7f29b48f2b8a14c5cee6994cd74562a2b22ad9210746bd"
+  }
+}
